@@ -19,7 +19,7 @@ PlasmoidItem {
 
     // Weather data, filled by parseForecast()
     property var current: null   // {temp, feels, humidity, code, isDay, wind, windDir, precip, pressure, pop, uv}
-    property var hourly: []      // next 24 hours: {time, temp, pop, code, isDay}
+    property var hourly: []      // now through +24h (25 samples, so the last label sits on the last point): {time, temp, pop, code, isDay}
     property var daily: []       // {date, code, min, max, pop, sunrise, sunset, uv}
     property string errorMsg: ""
     property bool loading: false
@@ -99,7 +99,7 @@ PlasmoidItem {
         while (start < h.time.length && h.time[start] < nowHour) start++
 
         var hours = []
-        for (var i = start; i < Math.min(start + 24, h.time.length); i++) {
+        for (var i = start; i < Math.min(start + 25, h.time.length); i++) {
             hours.push({ time: h.time[i], temp: h.temperature_2m[i], pop: h.precipitation_probability[i] || 0,
                          code: h.weather_code[i], isDay: h.is_day[i] === 1 })
         }

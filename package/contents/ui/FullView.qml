@@ -277,7 +277,7 @@ PlasmaExtras.Representation {
                 Layout.preferredHeight: Kirigami.Units.gridUnit * 3
                 temps: root.hourly.map(function(h) { return h.temp })
                 pops: root.hourly.map(function(h) { return h.pop })
-                markers: [0, 4, 8, 12, 16, 20]
+                markers: [0, 4, 8, 12, 16, 20, 24]
                 lineColor: root.accent
                 rainColor: root.rainColor
             }
